@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veltron Consultancy LLP – Tax & Corporate Compliance Experts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy-mid: #132338;
+      --gold: #c9a44e;
+      --gold-light: #e5c97a;
+      --cream: #f8f4ee;
+      --white: #ffffff;
+      --muted: #8a9ab0;
+      --border: rgba(201,164,78,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5%;
+      background: rgba(13,27,42,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--navy);
+    }
+    .logo-text { line-height: 1.15; }
+    .logo-text .firm { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); }
+    .logo-text .llp { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; letter-spacing: 0.03em; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy);
+      padding: 0.55rem 1.4rem; border-radius: 6px;
+      font-weight: 600; font-size: 0.88rem; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .menu-btn { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .menu-btn span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: 
+        radial-gradient(ellipse 60% 70% at 70% 50%, rgba(201,164,78,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201,164,78,0.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: 
+        linear-gradient(rgba(201,164,78,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,164,78,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201,164,78,0.1);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 0.35rem 0.9rem;
+      font-size: 0.78rem; color: var(--gold); letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-badge::before { content: '✦'; font-size: 0.6rem; }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 700; line-height: 1.12;
+      margin-bottom: 1.4rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.08rem; color: var(--muted);
+      line-height: 1.75; max-width: 560px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+      font-weight: 300;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      padding: 0.85rem 2rem; border-radius: 8px;
+      font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      transition: all 0.2s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,164,78,0.25); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.2s; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 4rem;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .stat { border-left: 2px solid var(--border); padding-left: 1.2rem; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5.5rem 5%; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.75rem; font-weight: 600;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      font-weight: 700; line-height: 1.2;
+    }
+    .section-intro { color: var(--muted); font-size: 1.05rem; line-height: 1.75; max-width: 560px; margin-top: 0.75rem; font-weight: 300; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--navy-mid); }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3.5rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+      transition: all 0.3s; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold); opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { background: rgba(201,164,78,0.05); border-color: rgba(201,164,78,0.4); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 48px; height: 48px; background: rgba(201,164,78,0.12);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.25rem;
+    }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .service-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; font-weight: 300; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+    .tag {
+      font-size: 0.72rem; padding: 0.25rem 0.65rem;
+      background: rgba(201,164,78,0.08); border: 1px solid rgba(201,164,78,0.2);
+      border-radius: 20px; color: var(--gold); letter-spacing: 0.04em;
+    }
+
+    /* ── WHY US ── */
+    #why { background: var(--navy); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .why-visual {
+      background: rgba(201,164,78,0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.5rem;
+    }
+    .why-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    .why-item:last-child { margin-bottom: 0; }
+    .why-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px; background: rgba(201,164,78,0.12);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700; color: var(--gold);
+    }
+    .why-item h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .why-item p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; font-weight: 300; }
+    .cert-badges { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .cert-badge {
+      background: rgba(201,164,78,0.1); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.6rem 1rem;
+      font-size: 0.8rem; color: var(--gold); font-weight: 500;
+    }
+
+    /* ── PROCESS ── */
+    #process { background: var(--navy-mid); }
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin-top: 3rem; }
+    .process-step {
+      padding: 2rem 1.5rem; text-align: center; position: relative;
+    }
+    .process-step::after {
+      content: '→'; position: absolute; right: -1rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold); font-size: 1.2rem; opacity: 0.5;
+    }
+    .process-step:last-child::after { display: none; }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(201,164,78,0.1);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--gold);
+      margin: 0 auto 1.1rem;
+    }
+    .process-step h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .process-step p { color: var(--muted); font-size: 0.82rem; line-height: 1.6; font-weight: 300; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .contact-info h2 { margin-bottom: 1.25rem; }
+    .contact-detail { display: flex; gap: 0.9rem; margin-bottom: 1.5rem; align-items: flex-start; }
+    .contact-icon {
+      width: 40px; height: 40px; background: rgba(201,164,78,0.1);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-detail h4 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+    .contact-detail p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; font-weight: 300; }
+    .contact-form { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 2.5rem; }
+    .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.45rem; letter-spacing: 0.04em; }
+    input, textarea, select {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+      padding: 0.75rem 1rem; color: var(--white); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; transition: border-color 0.2s; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    textarea { resize: vertical; min-height: 110px; }
+    select option { background: var(--navy-mid); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f17;
+      padding: 3rem 5% 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem; margin-bottom: 2.5rem; }
+    .footer-col h4 { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { color: var(--muted); font-size: 0.82rem; }
+
+    /* ── CHAT ── */
+    #chat-btn {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--gold); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; box-shadow: 0 8px 24px rgba(201,164,78,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #chat-btn:hover { transform: scale(1.1); box-shadow: 0 12px 30px rgba(201,164,78,0.5); }
+    #chat-box {
+      position: fixed; bottom: 6rem; right: 2rem; z-index: 900;
+      width: 340px; background: var(--navy-mid);
+      border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: none;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      flex-direction: column;
+    }
+    #chat-box.open { display: flex; }
+    .chat-header {
+      background: var(--gold); color: var(--navy);
+      padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .chat-header .ch-title { font-weight: 700; font-size: 0.95rem; }
+    .chat-header .ch-sub { font-size: 0.72rem; opacity: 0.7; margin-top: 1px; }
+    .chat-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--navy); font-weight: 700; }
+    .chat-messages { padding: 1rem; height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+    .msg {
+      max-width: 85%; padding: 0.65rem 0.9rem; border-radius: 12px;
+      font-size: 0.85rem; line-height: 1.5;
+    }
+    .msg.bot { background: rgba(255,255,255,0.07); border-radius: 12px 12px 12px 2px; color: var(--white); align-self: flex-start; }
+    .msg.user { background: var(--gold); color: var(--navy); border-radius: 12px 12px 2px 12px; align-self: flex-end; font-weight: 500; }
+    .chat-input-row { display: flex; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid var(--border); }
+    .chat-input-row input { border-radius: 20px; padding: 0.55rem 1rem; font-size: 0.85rem; }
+    .chat-send {
+      background: var(--gold); border: none; color: var(--navy);
+      width: 36px; height: 36px; border-radius: 50%;
+      cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: background 0.2s;
+    }
+    .chat-send:hover { background: var(--gold-light); }
+    .chat-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1rem 0.75rem; }
+    .qbtn {
+      font-size: 0.72rem; padding: 0.3rem 0.7rem;
+      background: rgba(201,164,78,0.1); border: 1px solid var(--border);
+      border-radius: 20px; color: var(--gold); cursor: pointer; transition: all 0.15s;
+    }
+    .qbtn:hover { background: rgba(201,164,78,0.2); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--navy-mid); padding: 1.5rem 5%; gap: 1.2rem; border-bottom: 1px solid var(--border); }
+      .menu-btn { display: flex; }
+      .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .process-step::after { display: none; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">V</div>
+    <div class="logo-text">
+      <div class="firm">Veltron Consultancy</div>
+      <div class="llp">LLP · Mumbai</div>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Free Consultation</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Trusted Tax & Corporate Advisors · Mumbai</div>
+    <h1>Your Growth,<br>Our <span>Expertise.</span></h1>
+    <p class="hero-sub">Veltron Consultancy LLP delivers end-to-end corporate, tax, and compliance services — from company incorporation to GST filing — so you can focus on building your business.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book Free Consultation</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Clients Served</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Compliance Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Offer</div>
+      <h2>Comprehensive Business &<br>Tax Solutions</h2>
+    </div>
+    <p class="section-intro">From first registration to annual filings, we handle every compliance need for startups, SMEs, and corporates.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Company Incorporation</h3>
+      <p>Seamless registration of Private Limited, One Person Company, LLP, Section 8 company, and partnership firms with complete documentation support.</p>
+      <div class="service-tags">
+        <span class="tag">Pvt Ltd</span><span class="tag">LLP</span><span class="tag">OPC</span><span class="tag">Section 8</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>ROC Compliances</h3>
+      <p>Timely filing of annual returns, board resolutions, changes in directors/shareholders, and all MCA-related statutory forms to keep your company compliant.</p>
+      <div class="service-tags">
+        <span class="tag">Form 11 & 8</span><span class="tag">AOC-4</span><span class="tag">MGT-7</span><span class="tag">MCA Filings</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧾</div>
+      <h3>GST Registration & Filing</h3>
+      <p>GST registration, GSTR-1, GSTR-3B, annual returns (GSTR-9), reconciliation, and reply to GST notices — handled professionally and on time.</p>
+      <div class="service-tags">
+        <span class="tag">GST Reg</span><span class="tag">GSTR Filing</span><span class="tag">Annual Return</span><span class="tag">Notices</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💼</div>
+      <h3>Income Tax Filing</h3>
+      <p>ITR filing for individuals, firms, LLPs, and companies. Tax planning, advance tax, TDS returns, and representation before income tax authorities.</p>
+      <div class="service-tags">
+        <span class="tag">ITR 1–7</span><span class="tag">TDS Returns</span><span class="tag">Tax Planning</span><span class="tag">Notices</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Accounting & Bookkeeping</h3>
+      <p>Monthly/quarterly bookkeeping, Tally/Zoho-based accounts, P&L and balance sheet preparation, and audit support for your business.</p>
+      <div class="service-tags">
+        <span class="tag">Tally</span><span class="tag">Monthly MIS</span><span class="tag">Balance Sheet</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <h3>MSME & Other Registrations</h3>
+      <p>MSME/Udyam registration, Professional Tax, Shops & Establishment, Import Export Code (IEC), Digital Signature, PAN/TAN, and trademark filing.</p>
+      <div class="service-tags">
+        <span class="tag">MSME</span><span class="tag">IEC</span><span class="tag">Trademark</span><span class="tag">DSC</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">Why Choose Us</div>
+      <h2>Compliance Made Simple,<br>Results Made Real</h2>
+      <p class="section-intro">We don't just file returns — we become your trusted financial partner, ensuring your business stays legally sound and tax-efficient.</p>
+      <div class="cert-badges">
+        <div class="cert-badge">✦ Registered LLP</div>
+        <div class="cert-badge">✦ Expert CA Team</div>
+        <div class="cert-badge">✦ Pan-India Service</div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div>
+          <h4>Expert Multi-Disciplinary Team</h4>
+          <p>Our team includes Chartered Accountants, Company Secretaries, and legal professionals under one roof for holistic advice.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div>
+          <h4>Deadline-Driven Delivery</h4>
+          <p>We proactively track all statutory due dates and alert you in advance — zero penalties, zero stress.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div>
+          <h4>Transparent Pricing</h4>
+          <p>Fixed, affordable fee structures with no hidden charges. You know what you pay before we begin.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div>
+          <h4>Digital & Paperless Process</h4>
+          <p>Fully online onboarding, document sharing, and updates via WhatsApp/email — efficient and convenient.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process">
+  <div style="text-align:center; margin-bottom: 3rem;">
+    <div class="section-label">How It Works</div>
+    <h2>Simple 4-Step Process</h2>
+    <p class="section-intro" style="margin: 0.75rem auto 0; text-align:center;">Get started in minutes. We handle the complexity, you enjoy the peace of mind.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h4>Free Consultation</h4>
+      <p>Share your requirements. We understand your needs and suggest the best approach.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h4>Document Collection</h4>
+      <p>Upload documents digitally via a secure link. Our team reviews and guides you.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h4>Work in Progress</h4>
+      <p>We prepare, file, and follow up with authorities. You get real-time updates.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <h4>Delivery & Support</h4>
+      <p>Receive all certificates and reports. We remain on call for follow-up queries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-label">Get In Touch</div>
+      <h2>Let's Start Your<br>Compliance Journey</h2>
+      <p class="section-intro">Reach out for a free initial consultation. We'll respond within 24 hours.</p>
+      <br>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Registered Office</h4>
+          <p>Mumbai, Maharashtra, India<br><em style="font-size:0.8rem; color: var(--gold);">(Update with your exact MCA-registered address)</em></p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Phone / WhatsApp</h4>
+          <p>+91 XXXXX XXXXX<br><em style="font-size:0.8rem; color: var(--gold);">(Update with your number)</em></p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <p>info@veltronconsultancy.com<br><em style="font-size:0.8rem; color: var(--gold);">(Update with your email)</em></p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Working Hours</h4>
+          <p>Monday – Saturday: 10:00 AM – 7:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Request a Callback</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="Your name" id="f-name" />
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp *</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" id="f-phone" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com" id="f-email" />
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select id="f-service">
+          <option value="">Select a service…</option>
+          <option>Company Incorporation</option>
+          <option>ROC Compliances</option>
+          <option>GST Registration / Filing</option>
+          <option>Income Tax Filing</option>
+          <option>Accounting & Bookkeeping</option>
+          <option>MSME & Other Registrations</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us briefly about your requirement…" id="f-msg"></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="submitForm()">Send Enquiry →</button>
+      <p id="form-msg" style="margin-top:0.75rem; font-size:0.85rem; color: var(--gold); display:none; text-align:center;">✅ Thank you! We'll contact you within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+        <div class="logo-icon" style="width:36px;height:36px;font-size:1rem;">V</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:0.95rem;">Veltron Consultancy LLP</div>
+          <div style="font-size:0.72rem; color:var(--gold);">Mumbai, Maharashtra</div>
+        </div>
+      </div>
+      <p style="color:var(--muted); font-size:0.85rem; line-height:1.65; max-width:260px; font-weight:300;">Your one-stop partner for corporate compliance, tax filings, and business registrations across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Company Incorporation</a></li>
+        <li><a href="#services">ROC Compliances</a></li>
+        <li><a href="#services">GST Filing</a></li>
+        <li><a href="#services">Income Tax Filing</a></li>
+        <li><a href="#services">MSME Registration</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">info@veltronconsultancy.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Veltron Consultancy LLP · All Rights Reserved · Mumbai, India</p>
+    <p style="font-size:0.78rem;">LLPIN: <em style="color:var(--gold);">Update from MCA</em></p>
+  </div>
+</footer>
+
+<!-- ── CHAT WIDGET ── -->
+<button id="chat-btn" onclick="toggleChat()" title="Chat with us">💬</button>
+<div id="chat-box">
+  <div class="chat-header">
+    <div>
+      <div class="ch-title">Veltron Support</div>
+      <div class="ch-sub">🟢 Typically replies in minutes</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">👋 Hello! Welcome to Veltron Consultancy LLP. How can we assist you today?</div>
+  </div>
+  <div class="chat-quick" id="quickBtns">
+    <button class="qbtn" onclick="quickSend('GST Filing')">GST Filing</button>
+    <button class="qbtn" onclick="quickSend('Company Registration')">Company Reg.</button>
+    <button class="qbtn" onclick="quickSend('Income Tax')">Income Tax</button>
+    <button class="qbtn" onclick="quickSend('ROC Compliance')">ROC</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Type your message…" onkeydown="if(event.key==='Enter') sendChat()" />
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+  // Nav toggle
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Chat
+  const responses = {
+    'gst': 'We handle GST Registration, GSTR-1, GSTR-3B, Annual Returns & notices. Please share your contact details and we\'ll reach out shortly! 📞',
+    'company': 'We incorporate Pvt Ltd, LLP, OPC, and more! The process takes 7–15 working days. Want a free consultation?',
+    'income tax': 'We file ITR for individuals, firms, LLPs & companies. We also handle TDS returns and tax planning. Share your number for a callback!',
+    'roc': 'We manage all ROC/MCA filings — annual returns, director changes, form filings. No deadlines missed!',
+    'default': 'Thanks for reaching out! 🙏 Our team will get back to you shortly. You can also call us directly or fill the contact form above.'
+  };
+  function getBotReply(msg) {
+    const m = msg.toLowerCase();
+    if (m.includes('gst')) return responses.gst;
+    if (m.includes('company') || m.includes('registration') || m.includes('incorporat')) return responses.company;
+    if (m.includes('income') || m.includes('tax') || m.includes('itr')) return responses['income tax'];
+    if (m.includes('roc') || m.includes('compliance') || m.includes('mca')) return responses.roc;
+    return responses.default;
+  }
+  function addMsg(text, cls) {
+    const d = document.getElementById('chatMessages');
+    const m = document.createElement('div');
+    m.className = 'msg ' + cls; m.textContent = text;
+    d.appendChild(m); d.scrollTop = d.scrollHeight;
+  }
+  function sendChat() {
+    const inp = document.getElementById('chatInput');
+    const val = inp.value.trim(); if (!val) return;
+    addMsg(val, 'user'); inp.value = '';
+    document.getElementById('quickBtns').style.display = 'none';
+    setTimeout(() => addMsg(getBotReply(val), 'bot'), 700);
+  }
+  function quickSend(text) {
+    addMsg(text, 'user');
+    document.getElementById('quickBtns').style.display = 'none';
+    setTimeout(() => addMsg(getBotReply(text), 'bot'), 700);
+  }
+  function toggleChat() {
+    document.getElementById('chat-box').classList.toggle('open');
+  }
+
+  // Form
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+    document.getElementById('form-msg').style.display = 'block';
+    ['f-name','f-phone','f-email','f-service','f-msg'].forEach(id => document.getElementById(id).value = '');
+    setTimeout(() => document.getElementById('form-msg').style.display = 'none', 5000);
+  }
+</script>
+</body>
+</html>
